@@ -119,11 +119,14 @@ def for_each(paths, action):
 
 
 class TagWindow(Gtk.Window):
-    def __init__(self, parent, folder):
-        super().__init__(title=T("Tag e copertine · {name}", name=folder.name), transient_for=parent,
+    def __init__(self, parent, top, only=None):
+        """top è la cartella della sezione; only limita a una sua sottocartella o a un file."""
+        super().__init__(title=T("Tag e copertine · {name}", name=(only or top).name), transient_for=parent,
                          modal=True, default_width=900, default_height=600)
         self.main = parent
-        self.folder = folder
+        self.top = top
+        self.only = only
+        self.folder = top if only is None else only if only.is_dir() else only.parent
 
         root = Gtk.Box(spacing=10, margin_top=8, margin_bottom=8, margin_start=8, margin_end=8)
         self.set_child(root)
@@ -162,6 +165,8 @@ class TagWindow(Gtk.Window):
         right.append(self.button(T("Togli copertina"), lambda: self.run(
             lambda paths: for_each(paths, lambda p: set_cover(p, None)))))
         self.load()
+        if only is not None:
+            self.select_visible()
 
     def button(self, label, action):
         widget = Gtk.Button(label=label)
@@ -171,7 +176,8 @@ class TagWindow(Gtk.Window):
     def load(self):
         while (row := self.files.get_row_at_index(0)) is not None:
             self.files.remove(row)
-        for path in sorted(self.folder.rglob("*"), key=lambda p: str(p).lower()):
+        found = [self.only] if self.only and self.only.is_file() else self.folder.rglob("*")
+        for path in sorted(found, key=lambda p: str(p).lower()):
             relative = path.relative_to(self.folder)
             hidden = any(part.startswith(".") for part in relative.parts)
             if hidden or path.suffix.lower() not in TAGGABLE or not path.is_file():
@@ -260,7 +266,7 @@ class TagWindow(Gtk.Window):
                     for_each(paths, lambda p: set_cover(p, data))
                     if keep:
                         for parent in {p.parent for p in paths}:
-                            if parent == self.folder:
+                            if parent == self.top:
                                 print(T("cover.jpg non salvata nella cartella principale"))
                             else:
                                 (parent / "cover.jpg").write_bytes(data)

@@ -89,6 +89,8 @@ EN = {
     "Quanti episodi tenere [3]: ": "How many episodes to keep [3]: ", "Numero: ": "Number: ",
     "argomenti mancanti o non validi": "missing or invalid arguments",
     # tag e copertine
+    "Tag e copertine di questa cartella…": "Tags and covers of this folder…",
+    "Tag e copertina di questo file…": "Tags and cover of this file…",
     "Titolo": "Title", "Artista": "Artist", "Artista album": "Album artist", "Genere": "Genre",
     "Anno": "Year", "Traccia": "Track", "Disco": "Disc",
     "Tag e copertine · {name}": "Tags and covers · {name}",

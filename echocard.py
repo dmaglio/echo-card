@@ -255,6 +255,31 @@ class Window(Gtk.ApplicationWindow):
         line.append(widget)
         return line
 
+    def add_menu(self, line, key, path):
+        """Tasto destro su una riga: tag e copertine solo di quella cartella (o file)."""
+        click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
+
+        def pressed(_gesture, _count, x, y):
+            popover = Gtk.Popover(has_arrow=False, halign=Gtk.Align.START)
+            popover.set_parent(line)
+            spot = Gdk.Rectangle()
+            spot.x, spot.y, spot.width, spot.height = int(x), int(y), 1, 1
+            popover.set_pointing_to(spot)
+            label = T("Tag e copertine di questa cartella…") if path.is_dir() else T("Tag e copertina di questo file…")
+            item = Gtk.Button(label=label, has_frame=False, sensitive=not self.running)
+
+            def chosen(_button):
+                popover.popdown()
+                self.edit_tags(key, path)
+
+            item.connect("clicked", chosen)
+            popover.set_child(item)
+            popover.connect("closed", lambda p: GLib.idle_add(lambda: p.unparent() and False))
+            popover.popup()
+
+        click.connect("pressed", pressed)
+        line.add_controller(click)
+
     @staticmethod
     def empty(listbox):
         while (child := listbox.get_row_at_index(0)) is not None:
@@ -274,8 +299,11 @@ class Window(Gtk.ApplicationWindow):
         for key, (_, folder, _) in SECTIONS.items():
             for path in visible(self.card / folder):
                 icon = "📁 " if path.is_dir() else ""
-                self.lists[key].append(self.row(f"{icon}{path.name}  ({human(total_size(path))})",
-                                                T("Elimina"), lambda p=path: self.confirm_delete(p)))
+                line = self.row(f"{icon}{path.name}  ({human(total_size(path))})",
+                                T("Elimina"), lambda p=path: self.confirm_delete(p))
+                if key in ("music", "books", "podcasts"):
+                    self.add_menu(line, key, path)
+                self.lists[key].append(line)
         try:
             for number, feed in enumerate(podecho.load(self.card), 1):
                 self.feeds.append(self.row(f"{feed['title']}  (" + T("ultimi {keep}", keep=feed['keep'])
@@ -290,9 +318,9 @@ class Window(Gtk.ApplicationWindow):
         self.log.scroll_to_iter(buffer.get_end_iter(), 0, False, 0, 0)
         return False
 
-    def edit_tags(self, key):
+    def edit_tags(self, key, only=None):
         folder = self.card / SECTIONS[key][1]
-        if self.running or not folder.is_dir():
+        if self.running or not (only or folder).exists():
             self.write(T("Non disponibile: cartella vuota o operazione in corso.\n"))
             return
         try:
@@ -300,7 +328,7 @@ class Window(Gtk.ApplicationWindow):
         except ImportError:
             self.write(T("Manca mutagen: sudo dnf install python3-mutagen\n"))
             return
-        tags.TagWindow(self, folder).present()
+        tags.TagWindow(self, folder, only).present()
 
     def open_options(self):
         import options
