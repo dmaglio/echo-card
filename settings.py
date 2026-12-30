@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 FILE = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "echocard.json"
-DEFAULTS = {"language": None, "check_updates": True, "auto_update": False, "last_check": 0}
+DEFAULTS = {"language": None, "check_updates": True, "auto_update": False, "last_check": 0, "icons": False}
 
 
 def load():

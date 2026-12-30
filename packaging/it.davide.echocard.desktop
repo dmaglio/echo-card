@@ -4,6 +4,6 @@ Name=Echo Card
 Comment=EchoPod card manager
 Comment[it]=Gestione della scheda EchoPod
 Exec=echocard
-Icon=multimedia-player
+Icon=it.davide.echocard
 Terminal=false
 Categories=AudioVideo;Audio;

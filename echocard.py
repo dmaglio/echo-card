@@ -17,10 +17,12 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
+import covers  # noqa: E402
 import i18n  # noqa: E402
 import paths  # noqa: E402
 import podecho  # noqa: E402
 import settings  # noqa: E402
+import shortcuts  # noqa: E402
 import sync_tool  # noqa: E402
 from i18n import T  # noqa: E402
 
@@ -152,6 +154,11 @@ class Window(Gtk.ApplicationWindow):
         super().__init__(application=app, title="Echo Card", default_width=860, default_height=640)
         self.card = card
         self.lists = {}
+        self.grids = {}
+        self.scrollers = {}
+        self.view_buttons = []
+        self.icons = settings.load()["icons"]
+        self.generation = 0  # le miniature di un elenco già sostituito si scartano
         self.busy_widgets = []
 
         header = Gtk.HeaderBar()
@@ -191,9 +198,55 @@ class Window(Gtk.ApplicationWindow):
         frame.add_css_class("log")
         Gtk.StyleContext.add_provider_for_display(self.get_display(), style,
                                                   Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.add_shortcuts(app)
         self.connect("close-request", self.on_close)
         self.running = False
         self.refresh()
+
+    def add_shortcuts(self, app):
+        def needs_card(action):
+            def run():
+                if self.card:
+                    action()
+                else:
+                    self.write(T("Prima apri una scheda.\n"))
+            return run
+
+        def add():
+            key = self.stack.get_visible_child_name()
+            if key == "podcasts":
+                self.url.grab_focus()
+            else:
+                self.pick(key, folders=False)
+
+        def tags():
+            key = self.stack.get_visible_child_name()
+            if key in ("music", "books", "podcasts") and not self.running:
+                self.edit_tags(key)
+
+        actions = {
+            "open": lambda: None if self.running else self.choose_card(),
+            "add": needs_card(lambda: None if self.running else add()),
+            "tags": needs_card(tags),
+            "view": self.toggle_view,
+            "refresh": lambda: None if self.running else self.refresh(),
+            "download": needs_card(self.download_news),
+            "cancel": lambda: self.cancel.get_sensitive() and self.cancel_download(),
+            "sync": needs_card(self.sync),
+            "eject": needs_card(lambda: self.work(self.eject)),
+            "options": self.open_options,
+            "about": lambda: self.open_options("about"),
+            "close": self.close,  # passa da on_close: non interrompe un'operazione
+        }
+        keys = {name: accels for name, accels, _ in shortcuts.WINDOW}
+        for number, key in enumerate(SECTIONS, 1):
+            actions[key] = lambda k=key: self.stack.set_visible_child_name(k)
+            keys[key] = [f"{shortcuts.MOD}{number}"]
+        for name, run in actions.items():
+            action = Gio.SimpleAction.new(name, None)
+            action.connect("activate", lambda _a, _p, f=run: f())
+            self.add_action(action)
+            app.set_accels_for_action("win." + name, keys[name])
 
     def button(self, label, action, lockable=True):
         widget = Gtk.Button(label=label)
@@ -232,8 +285,12 @@ class Window(Gtk.ApplicationWindow):
             if key in ("music", "books"):
                 tools.append(self.button(T("Aggiungi cartella…"), lambda: self.pick(key, folders=True)))
         if key in ("music", "books", "podcasts"):
-            tools_row = Gtk.Box()
+            tools_row = Gtk.Box(spacing=6)
             tools_row.append(self.button(T("Tag e copertine…"), lambda: self.edit_tags(key)))
+            view = Gtk.Button()
+            view.connect("clicked", lambda _: self.toggle_view())
+            self.view_buttons.append(view)
+            tools_row.append(view)
             box.append(tools_row)
         if key == "eq":
             tools.append(self.button(T("Editor grafico…"), self.edit_eq))
@@ -247,7 +304,12 @@ class Window(Gtk.ApplicationWindow):
         listbox = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
         listbox.set_placeholder(Gtk.Label(label=T("Vuoto. Trascina qui i file."), margin_top=24))
         self.lists[key] = listbox
-        box.append(Gtk.ScrolledWindow(vexpand=True, child=listbox))
+        self.scrollers[key] = Gtk.ScrolledWindow(vexpand=True, child=listbox)
+        box.append(self.scrollers[key])
+        if key in ("music", "books", "podcasts"):
+            self.grids[key] = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True,
+                                          valign=Gtk.Align.START, max_children_per_line=12,
+                                          row_spacing=10, column_spacing=10)
         drop = Gtk.DropTarget.new(Gdk.FileList, Gdk.DragAction.COPY)
         drop.connect("drop", self.on_drop, key)
         box.add_controller(drop)
@@ -262,8 +324,8 @@ class Window(Gtk.ApplicationWindow):
         line.append(widget)
         return line
 
-    def add_menu(self, line, key, path):
-        """Tasto destro su una riga: tag e copertine solo di quella cartella (o file)."""
+    def add_menu(self, line, key, path, delete=False):
+        """Tasto destro su una riga o icona: tag e copertine solo di quella cartella (o file)."""
         click = Gtk.GestureClick(button=Gdk.BUTTON_SECONDARY)
 
         def pressed(_gesture, _count, x, y):
@@ -280,7 +342,13 @@ class Window(Gtk.ApplicationWindow):
                 self.edit_tags(key, path)
 
             item.connect("clicked", chosen)
-            popover.set_child(item)
+            menu = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+            menu.append(item)
+            if delete:  # le icone non hanno il pulsante Elimina delle righe
+                remove = Gtk.Button(label=T("Elimina"), has_frame=False, sensitive=not self.running)
+                remove.connect("clicked", lambda _: (popover.popdown(), self.confirm_delete(path)))
+                menu.append(remove)
+            popover.set_child(menu)
             popover.connect("closed", lambda p: GLib.idle_add(lambda: p.unparent() and False))
             popover.popup()
 
@@ -292,7 +360,42 @@ class Window(Gtk.ApplicationWindow):
         while (child := listbox.get_row_at_index(0)) is not None:
             listbox.remove(child)
 
+    def toggle_view(self):
+        self.icons = not self.icons
+        settings.save(icons=self.icons)
+        self.refresh()
+
+    def tile(self, key, path):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, margin_top=4, margin_bottom=4,
+                      tooltip_text=f"{path.name}  ({human(total_size(path))})")
+        generic = "folder.png" if path.is_dir() else "audio.png"
+        image = Gtk.Image.new_from_file(str(paths.APP / "assets" / generic))
+        image.set_pixel_size(112)
+        box.append(image)
+        box.append(Gtk.Label(label=path.name, wrap=True, wrap_mode=2, lines=2, ellipsize=3,
+                             justify=Gtk.Justification.CENTER, width_chars=14, max_width_chars=14))
+        self.add_menu(box, key, path, delete=True)
+        return box, image
+
+    def load_covers(self, wanted, generation):
+        for image, path in wanted:
+            if generation != self.generation:
+                return
+            pixbuf = covers.thumbnail(path)
+            if pixbuf:
+                GLib.idle_add(self.show_cover, image, pixbuf, generation)
+
+    def show_cover(self, image, pixbuf, generation):
+        if generation == self.generation:
+            image.set_from_paintable(Gdk.Texture.new_for_pixbuf(pixbuf))
+        return False
+
     def refresh(self):
+        self.generation += 1
+        for button in self.view_buttons:
+            button.set_label(T("Vista a elenco") if self.icons else T("Vista a icone"))
+        for grid in self.grids.values():
+            grid.remove_all()
         for listbox in [*self.lists.values(), self.feeds]:
             self.empty(listbox)
         if not self.card or not self.card.is_dir():
@@ -303,14 +406,30 @@ class Window(Gtk.ApplicationWindow):
         self.space.set_label(T("{card}  ·  liberi {free} di {total}", card=self.card,
                               free=human(usage.free), total=human(usage.total)))
         self.bar.set_fraction(usage.used / usage.total)
+        wanted = []
         for key, (_, folder, _) in SECTIONS.items():
-            for path in visible(self.card / folder):
+            paths_here = visible(self.card / folder)
+            grid = self.grids.get(key)
+            view = grid if grid and self.icons and paths_here else self.lists[key]
+            shown = self.scrollers[key].get_child()
+            if isinstance(shown, Gtk.Viewport):
+                shown = shown.get_child()
+            if shown is not view:
+                self.scrollers[key].set_child(view)
+            for path in paths_here:
+                if view is grid:
+                    box, image = self.tile(key, path)
+                    grid.append(box)
+                    wanted.append((image, path))
+                    continue
                 icon = "📁 " if path.is_dir() else ""
                 line = self.row(f"{icon}{path.name}  ({human(total_size(path))})",
                                 T("Elimina"), lambda p=path: self.confirm_delete(p))
                 if key in ("music", "books", "podcasts"):
                     self.add_menu(line, key, path)
                 self.lists[key].append(line)
+        if wanted:  # leggere la scheda è lento: fuori dal filo dell'interfaccia
+            threading.Thread(target=self.load_covers, args=(wanted, self.generation), daemon=True).start()
         try:
             for number, feed in enumerate(podecho.load(self.card), 1):
                 line = self.row(f"{feed['title']}  (" + T("ultimi {keep}", keep=feed['keep'])
@@ -349,9 +468,9 @@ class Window(Gtk.ApplicationWindow):
             return
         tags.TagWindow(self, folder, only).present()
 
-    def open_options(self):
+    def open_options(self, page=None):
         import options
-        options.OptionsWindow(self).present()
+        options.OptionsWindow(self, page).present()
 
     def check_release(self, on_done):
         """Chiede a GitHub l'ultima release senza bloccare la finestra."""
@@ -655,6 +774,9 @@ class App(Gtk.Application):
         self.card = card
 
     def do_activate(self):
+        # sul Mac l'icona nel Dock viene dal pacchetto .app, qui serve a finestre e Linux
+        Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(str(paths.APP / "assets"))
+        Gtk.Window.set_default_icon_name(self.get_application_id())
         window = Window(self, self.card)
         window.present()
         window.make_folders()

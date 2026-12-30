@@ -5,6 +5,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
 import podecho  # noqa: E402
+import shortcuts  # noqa: E402
 from i18n import T  # noqa: E402
 
 
@@ -15,6 +16,7 @@ class Dialog(Gtk.Window):
         self.root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8,
                             margin_top=14, margin_bottom=14, margin_start=14, margin_end=14)
         self.set_child(self.root)
+        shortcuts.close_on_keys(self)
 
     def add_settings(self, keep, match):
         line = Gtk.Box(spacing=8)

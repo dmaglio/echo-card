@@ -1,5 +1,7 @@
 # Echo Card
 
+<img src="assets/it.davide.echocard.svg" width="96" alt="Echo Card">
+
 A desktop app (GTK 4) to manage the SD card of a Snowsky Echo Mini running the
 [EchoPod](https://github.com/BasilSkyWalk/echopod) firmware. Linux and macOS, in English and Italian.
 
@@ -14,6 +16,8 @@ This is an unofficial tool, not affiliated with EchoPod or FiiO.
 - **Music, audiobooks, podcasts, EQ presets and themes**: add by button or drag and drop, delete, free space, eject.
 - **Audiobook chapters**: m4b/m4a files without the `chpl` chapter list EchoPod reads are remuxed while copying (no re-encoding).
 - **Podcasts**: follow RSS feeds or import an OPML list; each feed has its own episode count and title filter. Tick the ones you want to download, or grab a single one with its Download button.
+- **List or icon view** for music, audiobooks and podcasts, with cover art.
+- **Keyboard shortcuts** (⌘ on macOS, Ctrl on Linux): the full list is under Options → About, or press F1.
 - **Tags and covers** for many files at once (mp3, m4a, m4b, flac, ogg, opus). Right-click a folder or file to edit only that.
 - **Graphical equalizer editor** with draggable points and preset comparison.
 - **Theme editor**: EchoPod's own editor, served locally, works offline.

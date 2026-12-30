@@ -10,6 +10,7 @@ gi.require_foreign("cairo")
 from gi.repository import Gtk  # noqa: E402
 
 import podecho  # noqa: E402
+import shortcuts  # noqa: E402
 from i18n import T  # noqa: E402
 
 RATE = 44100
@@ -217,6 +218,7 @@ class EqWindow(Gtk.Window):
     def __init__(self, parent):
         super().__init__(title=T("Editor equalizzatore"), transient_for=parent, modal=True,
                          default_width=760, default_height=700)
+        shortcuts.close_on_keys(self, escape=False)
         self.main = parent
         self.folder = parent.card / "EQ"
         self.rows = []

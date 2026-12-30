@@ -5,20 +5,31 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
 import i18n  # noqa: E402
+import paths  # noqa: E402
 import settings  # noqa: E402
+import shortcuts  # noqa: E402
 import sync_tool  # noqa: E402
 from i18n import T  # noqa: E402
 
 
 class OptionsWindow(Gtk.Window):
-    def __init__(self, parent):
+    def __init__(self, parent, page=None):
         super().__init__(title=T("Opzioni"), transient_for=parent, modal=True, default_width=460)
         self.main = parent
         self.release = None
         saved = settings.load()
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8,
                        margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
-        self.set_child(root)
+        stack = Gtk.Stack()
+        stack.add_titled(root, "general", T("Generali"))
+        stack.add_titled(self.about(), "about", T("Informazioni"))
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        outer.append(Gtk.StackSwitcher(stack=stack, halign=Gtk.Align.CENTER, margin_top=12))
+        outer.append(stack)
+        self.set_child(outer)
+        if page:
+            stack.set_visible_child_name(page)
+        shortcuts.close_on_keys(self)
 
         line = Gtk.Box(spacing=8)
         line.append(Gtk.Label(label=T("Lingua"), hexpand=True, xalign=0))
@@ -50,6 +61,35 @@ class OptionsWindow(Gtk.Window):
         buttons.append(self.download)
         root.append(buttons)
         self.describe()
+
+    def about(self):
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8,
+                      margin_top=16, margin_bottom=16, margin_start=16, margin_end=16)
+        icon = Gtk.Image.new_from_file(str(paths.APP / "assets" / "it.davide.echocard.png"))
+        icon.set_pixel_size(96)
+        box.append(icon)
+        box.append(Gtk.Label(label="Echo Card", css_classes=["title-2"]))
+        for text in (T("Gestione della scheda di un lettore con firmware EchoPod."),
+                     T("EchoPod, echo-sync e l'editor dei temi sono di BasilSkyWalk."),
+                     T("Software libero, licenza GPL-3.0.")):
+            box.append(Gtk.Label(label=text, wrap=True, justify=Gtk.Justification.CENTER,
+                                 max_width_chars=48))
+        links = Gtk.Box(spacing=6, halign=Gtk.Align.CENTER)
+        links.append(Gtk.LinkButton.new_with_label("https://github.com/dmaglio/echo-card", "Echo Card · GitHub"))
+        links.append(Gtk.LinkButton.new_with_label("https://github.com/BasilSkyWalk/echopod", "EchoPod"))
+        box.append(links)
+
+        box.append(Gtk.Separator())
+        box.append(Gtk.Label(label=T("Scorciatoie da tastiera"), xalign=0, css_classes=["heading"]))
+        grid = Gtk.Grid(column_spacing=18, row_spacing=4)
+        rows = [(" / ".join(shortcuts.label(a) for a in accels), T(text))
+                for _, accels, text in shortcuts.WINDOW]
+        rows.insert(1, (f"{shortcuts.label(shortcuts.MOD + '1')} … 5", T(shortcuts.SECTIONS_TEXT)))
+        for number, (keys, text) in enumerate(rows):
+            grid.attach(Gtk.Label(label=keys, xalign=0, css_classes=["monospace"]), 0, number, 1, 1)
+            grid.attach(Gtk.Label(label=text, xalign=0, wrap=True), 1, number, 1, 1)
+        box.append(grid)
+        return box
 
     def describe(self, extra=""):
         version = sync_tool.installed_version()

@@ -27,7 +27,8 @@ modules:
     buildsystem: simple
     build-commands:
       - install -Dm644 -t /app/share/echocard *.py
-      - cp -r web-editor /app/share/echocard/
+      - cp -r web-editor assets /app/share/echocard/
+      - install -Dm644 -t /app/share/icons/hicolor/scalable/apps assets/it.davide.echocard.svg
       - install -Dm755 echocard.sh /app/bin/echocard
       - install -Dm644 -t /app/share/applications it.davide.echocard.desktop
     sources:

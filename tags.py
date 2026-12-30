@@ -10,6 +10,7 @@ from mutagen.flac import FLAC, Picture
 from mutagen.id3 import APIC, ID3, ID3NoHeaderError
 from mutagen.mp4 import MP4, MP4Cover
 
+import shortcuts  # noqa: E402
 from i18n import T
 
 gi.require_version("Gtk", "4.0")
@@ -123,6 +124,7 @@ class TagWindow(Gtk.Window):
         """top è la cartella della sezione; only limita a una sua sottocartella o a un file."""
         super().__init__(title=T("Tag e copertine · {name}", name=(only or top).name), transient_for=parent,
                          modal=True, default_width=900, default_height=600)
+        shortcuts.close_on_keys(self, escape=False)
         self.main = parent
         self.top = top
         self.only = only
