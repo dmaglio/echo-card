@@ -247,7 +247,7 @@ def fix_titles(card):
 
 
 def import_feeds(card, entries, keep, match=""):
-    """Aggiunge i feed senza scaricare episodi: quelli arrivano con "Scarica novità"."""
+    """Aggiunge i feed senza scaricare episodi: quelli arrivano con "Scarica spuntati" o "Scarica"."""
     feeds = load(card)
     followed = {feed["url"] for feed in feeds}
     added = 0
@@ -271,6 +271,15 @@ def configure(card, url, keep, match, paused):
             print(T("Aggiornato: {title}", title=feed["title"]))
 
 
+def set_active(card, active, url=None):
+    """Spunta (o no) un podcast, o tutti se url è None."""
+    feeds = load(card)
+    for feed in feeds:
+        if url in (None, feed["url"]):
+            feed["paused"] = not active
+    save(card, feeds)
+
+
 def show(card):
     feeds = load(card)
     if not feeds:
@@ -290,12 +299,13 @@ def remove(card, number):
     print(T("Non seguo più {title}. I file scaricati restano nella sua cartella.", title=gone["title"]))
 
 
-def update(card):
+def update(card, only=None):
+    """Scarica i podcast spuntati; con `only` (un indirizzo) solo quello, anche se non spuntato."""
     fix_titles(card)
     feeds = load(card)
     for feed in feeds:
         check_cancel()
-        if feed.get("paused"):
+        if (feed["url"] != only) if only else feed.get("paused"):
             continue
         print(f"== {feed['title']}")
         try:

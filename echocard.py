@@ -219,12 +219,14 @@ class Window(Gtk.ApplicationWindow):
             actions = Gtk.Box(spacing=6)
             box.append(actions)
             actions.append(self.button(T("Importa OPML…"), self.import_opml))
-            actions.append(self.button(T("Scarica novità"), self.download_news))
+            actions.append(self.button(T("Scarica spuntati"), self.download_news))
+            actions.append(self.button(T("Tutti"), lambda: self.tick(True)))
+            actions.append(self.button(T("Nessuno"), lambda: self.tick(False)))
             self.cancel = Gtk.Button(label=T("Annulla download"), sensitive=False)
             self.cancel.connect("clicked", lambda _: self.cancel_download())
             actions.append(self.cancel)
             self.feeds = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-            box.append(Gtk.ScrolledWindow(child=self.feeds, vexpand=True))
+            box.append(Gtk.ScrolledWindow(child=self.feeds, vexpand=True, min_content_height=180))
         else:
             tools.append(self.button(T("Aggiungi file…"), lambda: self.pick(key, folders=False)))
             if key in ("music", "books"):
@@ -313,11 +315,18 @@ class Window(Gtk.ApplicationWindow):
             for number, feed in enumerate(podecho.load(self.card), 1):
                 line = self.row(f"{feed['title']}  (" + T("ultimi {keep}", keep=feed['keep'])
                                 + (T(", solo “{match}”", match=feed['match']) if feed.get("match") else "")
-                                + (T(", in pausa") if feed.get("paused") else "") + ")",
+                                + ")",
                                 T("Non seguire"), lambda n=number: self.unfollow(n))
                 settings_button = Gtk.Button(label=T("Impostazioni…"), sensitive=not self.running)
                 settings_button.connect("clicked", lambda _, f=feed: self.edit_feed(f))
                 line.insert_child_after(settings_button, line.get_first_child())
+                download = Gtk.Button(label=T("Scarica"), sensitive=not self.running)
+                download.connect("clicked", lambda _, u=feed["url"]: self.download_news(u))
+                line.insert_child_after(download, line.get_first_child())
+                check = Gtk.CheckButton(active=not feed.get("paused"), sensitive=not self.running,
+                                        tooltip_text=T("Includi in “Scarica spuntati”"))
+                check.connect("toggled", lambda b, u=feed["url"]: self.tick(b.get_active(), u))
+                line.prepend(check)
                 self.feeds.append(line)
         except (OSError, ValueError) as error:
             self.write(T("Elenco podcast illeggibile: {error}\n", error=error))
@@ -506,6 +515,7 @@ class Window(Gtk.ApplicationWindow):
             with contextlib.suppress(GLib.Error):
                 self.card = Path(dialog.select_folder_finish(result).get_path())
                 self.refresh()
+                self.make_folders()
                 self.fix_names()
         Gtk.FileDialog(title=T("Scegli la scheda")).select_folder(self, None, chosen)
 
@@ -540,7 +550,18 @@ class Window(Gtk.ApplicationWindow):
                 self.work(lambda: shutil.rmtree(path) if path.is_dir() else path.unlink())
         dialog.choose(self, None, answered)
 
-    def download_news(self):
+    def tick(self, active, url=None):
+        if self.running:
+            return
+        try:
+            podecho.set_active(self.card, active, url)
+        except (OSError, ValueError) as error:
+            self.write(T("Errore: {error}\n", error=error))
+            return
+        if url is None:  # la spunta singola è già a video: non ricostruire l'elenco
+            self.refresh()
+
+    def download_news(self, only=None):
         if self.running:
             self.write(T("C'è già un'operazione in corso.\n"))
             return
@@ -548,7 +569,7 @@ class Window(Gtk.ApplicationWindow):
 
         def job():
             try:
-                podecho.update(self.card)
+                podecho.update(self.card, only)
             except podecho.Cancelled:
                 print(T("Download annullato. Gli episodi già completati restano sulla scheda."))
 
@@ -567,6 +588,23 @@ class Window(Gtk.ApplicationWindow):
             self.url.set_text("")
             self.match.set_text("")
             self.work(lambda: podecho.add(self.card, url, keep, match))
+
+    def make_folders(self):
+        """Crea le cartelle principali mancanti, solo su una scheda: non in una cartella qualsiasi."""
+        card = self.card
+        if not card or card.name == podecho.INTERNAL or not ((card / ".echo").is_dir() or card.is_mount()):
+            return
+        made = []
+        try:
+            for _, folder, _ in SECTIONS.values():
+                if not (card / folder).exists():
+                    (card / folder).mkdir()
+                    made.append(folder)
+        except OSError as error:
+            self.write(T("Errore: {error}\n", error=error))
+        if made:
+            self.write(T("Create le cartelle mancanti: {folders}\n", folders=", ".join(made)))
+            self.refresh()
 
     def fix_names(self):
         """Completa i nomi dei podcast rimasti con l'indirizzo."""
@@ -619,6 +657,7 @@ class App(Gtk.Application):
     def do_activate(self):
         window = Window(self, self.card)
         window.present()
+        window.make_folders()
         window.fix_names()
         window.check_at_startup()
 
