@@ -13,7 +13,7 @@ Strumento non ufficiale, non affiliato a EchoPod né a FiiO.
 
 - Musica, audiolibri, podcast, preset EQ e temi: aggiunta (anche trascinando), eliminazione, spazio libero, espulsione.
 - Sistema i capitoli degli m4b/m4a durante la copia, senza ricodifica.
-- Podcast da feed RSS: ultimi N episodi, filtro sul titolo, download annullabile.
+- Podcast da feed RSS o file OPML: per ciascuno numero di episodi, filtro sul titolo e pausa.
 - Tag e copertine su più file insieme; con il tasto destro solo su una cartella o un file.
 - Editor grafico dell'equalizzatore.
 - Editor temi di EchoPod in locale.

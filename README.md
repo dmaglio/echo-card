@@ -13,7 +13,7 @@ This is an unofficial tool, not affiliated with EchoPod or FiiO.
 
 - **Music, audiobooks, podcasts, EQ presets and themes**: add by button or drag and drop, delete, free space, eject.
 - **Audiobook chapters**: m4b/m4a files without the `chpl` chapter list EchoPod reads are remuxed while copying (no re-encoding).
-- **Podcasts**: follow RSS feeds, keep the latest N episodes, filter by title, cancel downloads.
+- **Podcasts**: follow RSS feeds or import an OPML list; each feed has its own episode count, title filter and pause.
 - **Tags and covers** for many files at once (mp3, m4a, m4b, flac, ogg, opus). Right-click a folder or file to edit only that.
 - **Graphical equalizer editor** with draggable points and preset comparison.
 - **Theme editor**: EchoPod's own editor, served locally, works offline.

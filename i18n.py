@@ -88,6 +88,17 @@ EN = {
         "[a]dd  [r]emove  [s]ync  [e]ject  [q]uit > ",
     "Quanti episodi tenere [3]: ": "How many episodes to keep [3]: ", "Numero: ": "Number: ",
     "argomenti mancanti o non validi": "missing or invalid arguments",
+    # OPML e impostazioni dei feed
+    "Importa OPML…": "Import OPML…", "Importa OPML": "Import OPML", "Importa": "Import",
+    "Impostazioni…": "Settings…", "Scegli il file OPML": "Choose the OPML file",
+    "Episodi da tenere": "Episodes to keep", "Salva": "Save",
+    "Scarica le novità di questo podcast": "Download new episodes of this podcast",
+    "{new} podcast nuovi, {known} già seguiti.": "{new} new podcasts, {known} already followed.",
+    "Valgono per tutti i selezionati; poi ogni podcast si regola da solo.":
+        "Applied to all selected ones; afterwards each podcast has its own settings.",
+    ", in pausa": ", paused", "Importati {count} podcast.": "Imported {count} podcasts.",
+    "OPML non leggibile: {error}": "Cannot read OPML: {error}",
+    "nessun feed in questo file OPML": "no feeds in this OPML file",
     # tag e copertine
     "Tag e copertine di questa cartella…": "Tags and covers of this folder…",
     "Tag e copertina di questo file…": "Tags and cover of this file…",

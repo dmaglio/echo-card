@@ -4,6 +4,7 @@
 Uso:
   podecho.py                 menu interattivo
   podecho.py add URL [N]     aggiunge un feed RSS (tiene gli ultimi N episodi, default 3)
+  podecho.py opml FILE [N]    importa un elenco OPML (N episodi ciascuno, predefinito 1)
   podecho.py list            elenca i podcast
   podecho.py rm NUMERO       smette di seguire un podcast (i file restano)
   podecho.py sync            scarica le novità, fa pulizia e lancia echo-sync
@@ -33,6 +34,7 @@ HELP_EN = """podecho: manages the Podcasts folder of an EchoPod card and runs ec
 Usage:
   podecho.py                 interactive menu
   podecho.py add URL [N]     adds an RSS feed (keeps the latest N episodes, default 3)
+  podecho.py opml FILE [N]   imports an OPML list (N episodes each, default 1)
   podecho.py list            lists the podcasts
   podecho.py rm NUMBER       stops following a podcast (files stay)
   podecho.py sync            downloads new episodes, cleans up and runs echo-sync
@@ -176,10 +178,61 @@ def add(card, url, keep, match=""):
     except (OSError, ValueError, ET.ParseError) as error:
         print(T("Feed non leggibile: {error}", error=error))
         return
+    title = free_title(feeds, title)
     feeds.append({"title": title, "url": url, "keep": max(1, keep), "match": match, "files": []})
     save(card, feeds)
     print(T("Aggiunto: {title} ({count} episodi nel feed, ne tengo {keep})",
             title=title, count=len(episodes), keep=max(1, keep)))
+
+
+def read_opml(path):
+    """Elenco (titolo, indirizzo) dei feed di un file OPML, senza doppioni."""
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError as error:
+        raise ValueError(T("OPML non leggibile: {error}", error=error))
+    entries, seen = [], set()
+    for outline in root.iter("outline"):
+        url = (outline.get("xmlUrl") or "").strip()
+        if url.lower().startswith(("http://", "https://")) and url not in seen:
+            seen.add(url)
+            entries.append((outline.get("title") or outline.get("text") or url, url))
+    if not entries:
+        raise ValueError(T("nessun feed in questo file OPML"))
+    return entries
+
+
+def free_title(feeds, title):
+    """Ogni podcast ha la sua cartella, anche se due feed hanno lo stesso titolo."""
+    used = {feed["title"].lower() for feed in feeds}
+    name, number = title, 2
+    while name.lower() in used:
+        name, number = f"{title} {number}", number + 1
+    return name
+
+
+def import_feeds(card, entries, keep, match=""):
+    """Segue i feed senza contattarli: gli episodi arrivano con "Scarica novità"."""
+    feeds = load(card)
+    followed = {feed["url"] for feed in feeds}
+    added = 0
+    for title, url in entries:
+        if url not in followed:
+            feeds.append({"title": free_title(feeds, clean(title, 60)), "url": url,
+                          "keep": max(1, keep), "match": match, "files": []})
+            followed.add(url)
+            added += 1
+    save(card, feeds)
+    print(T("Importati {count} podcast.", count=added))
+
+
+def configure(card, url, keep, match, paused):
+    feeds = load(card)
+    for feed in feeds:
+        if feed["url"] == url:
+            feed.update(keep=max(1, keep), match=match, paused=paused)
+            save(card, feeds)
+            print(T("Aggiornato: {title}", title=feed["title"]))
 
 
 def show(card):
@@ -205,6 +258,8 @@ def update(card):
     feeds = load(card)
     for feed in feeds:
         check_cancel()
+        if feed.get("paused"):
+            continue
         print(f"== {feed['title']}")
         try:
             _, episodes = read_feed(feed["url"])
@@ -304,7 +359,7 @@ def menu(card):
 def main():
     parser = argparse.ArgumentParser(description=__doc__ if language() == "it" else HELP_EN, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--card")
-    parser.add_argument("command", nargs="?", choices=["add", "list", "rm", "sync", "eject"])
+    parser.add_argument("command", nargs="?", choices=["add", "opml", "list", "rm", "sync", "eject"])
     parser.add_argument("args", nargs="*")
     options = parser.parse_args()
     card = find_card(options.card)
@@ -313,6 +368,12 @@ def main():
     elif options.command == "add" and options.args:
         keep = options.args[1] if len(options.args) > 1 else "3"
         add(card, options.args[0], int(keep) if keep.isdigit() else 3)
+    elif options.command == "opml" and options.args:
+        keep = options.args[1] if len(options.args) > 1 else "1"
+        try:
+            import_feeds(card, read_opml(options.args[0]), int(keep) if keep.isdigit() else 1)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
     elif options.command == "list":
         show(card)
     elif options.command == "rm" and options.args and options.args[0].isdigit():

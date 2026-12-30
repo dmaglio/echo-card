@@ -214,12 +214,16 @@ class Window(Gtk.ApplicationWindow):
             tools.append(self.match)
             tools.append(self.keep)
             tools.append(self.button(T("Segui"), self.follow))
-            tools.append(self.button(T("Scarica novità"), self.download_news))
+            actions = Gtk.Box(spacing=6)
+            box.append(actions)
+            actions.append(self.button(T("Importa OPML…"), self.import_opml))
+            actions.append(self.button(T("Scarica novità"), self.download_news))
             self.cancel = Gtk.Button(label=T("Annulla download"), sensitive=False)
             self.cancel.connect("clicked", lambda _: self.cancel_download())
-            tools.append(self.cancel)
+            actions.append(self.cancel)
             self.feeds = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-            box.append(self.feeds)
+            box.append(Gtk.ScrolledWindow(child=self.feeds, propagate_natural_height=True,
+                                          max_content_height=200))
         else:
             tools.append(self.button(T("Aggiungi file…"), lambda: self.pick(key, folders=False)))
             if key in ("music", "books"):
@@ -306,9 +310,14 @@ class Window(Gtk.ApplicationWindow):
                 self.lists[key].append(line)
         try:
             for number, feed in enumerate(podecho.load(self.card), 1):
-                self.feeds.append(self.row(f"{feed['title']}  (" + T("ultimi {keep}", keep=feed['keep'])
-                                           + (T(", solo “{match}”", match=feed['match']) if feed.get("match") else "") + ")",
-                                           T("Non seguire"), lambda n=number: self.unfollow(n)))
+                line = self.row(f"{feed['title']}  (" + T("ultimi {keep}", keep=feed['keep'])
+                                + (T(", solo “{match}”", match=feed['match']) if feed.get("match") else "")
+                                + (T(", in pausa") if feed.get("paused") else "") + ")",
+                                T("Non seguire"), lambda n=number: self.unfollow(n))
+                settings_button = Gtk.Button(label=T("Impostazioni…"), sensitive=not self.running)
+                settings_button.connect("clicked", lambda _, f=feed: self.edit_feed(f))
+                line.insert_child_after(settings_button, line.get_first_child())
+                self.feeds.append(line)
         except (OSError, ValueError) as error:
             self.write(T("Elenco podcast illeggibile: {error}\n", error=error))
 
@@ -556,6 +565,24 @@ class Window(Gtk.ApplicationWindow):
             self.url.set_text("")
             self.match.set_text("")
             self.work(lambda: podecho.add(self.card, url, keep, match))
+
+    def edit_feed(self, feed):
+        import feeds
+        feeds.FeedWindow(self, feed).present()
+
+    def import_opml(self):
+        def chosen(dialog, result):
+            try:
+                path = dialog.open_finish(result).get_path()
+            except GLib.Error:
+                return  # annullato
+            import feeds
+            try:
+                feeds.ImportWindow(self, podecho.read_opml(path)).present()
+            except (OSError, ValueError) as error:
+                self.write(T("Errore: {error}\n", error=error))
+
+        Gtk.FileDialog(title=T("Scegli il file OPML")).open(self, None, chosen)
 
     def unfollow(self, number):
         self.work(lambda: podecho.remove(self.card, number))
