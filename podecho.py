@@ -12,6 +12,7 @@ Uso:
 Opzione: --card /percorso/scheda   (altrimenti cerca in /run/media/$USER, su Mac in /Volumes)
 """
 import argparse
+import concurrent.futures
 import email.utils
 import getpass
 import json
@@ -211,8 +212,42 @@ def free_title(feeds, title):
     return name
 
 
+def unnamed(feed):
+    """Vero se come nome è rimasto l'indirizzo (OPML senza titoli)."""
+    return re.match(r"https? ", feed["title"]) is not None
+
+
+def fix_titles(card):
+    """Chiede a ogni feed senza nome come si chiama e rinomina anche la sua cartella."""
+    feeds = load(card)
+    todo = [feed for feed in feeds if unnamed(feed)]
+    if not todo:
+        return
+    print(T("Leggo i nomi di {count} podcast…", count=len(todo)))
+
+    def title_of(feed):
+        try:
+            return read_feed(feed["url"])[0], None
+        except Exception as error:  # un feed guasto non ferma gli altri
+            return None, error
+
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        results = list(pool.map(title_of, todo))
+    for feed, (title, error) in zip(todo, results):
+        if error:
+            print("   " + T("nome non disponibile per {url}: {error}", url=feed["url"], error=error))
+            continue
+        title = free_title([f for f in feeds if f is not feed], title)
+        old, new = card / "Podcasts" / feed["title"], card / "Podcasts" / title
+        if old.is_dir() and not new.exists():
+            old.rename(new)
+        feed["title"] = title
+        print("   " + title)
+        save(card, feeds)
+
+
 def import_feeds(card, entries, keep, match=""):
-    """Segue i feed senza contattarli: gli episodi arrivano con "Scarica novità"."""
+    """Aggiunge i feed senza scaricare episodi: quelli arrivano con "Scarica novità"."""
     feeds = load(card)
     followed = {feed["url"] for feed in feeds}
     added = 0
@@ -224,6 +259,7 @@ def import_feeds(card, entries, keep, match=""):
             added += 1
     save(card, feeds)
     print(T("Importati {count} podcast.", count=added))
+    fix_titles(card)
 
 
 def configure(card, url, keep, match, paused):
@@ -255,6 +291,7 @@ def remove(card, number):
 
 
 def update(card):
+    fix_titles(card)
     feeds = load(card)
     for feed in feeds:
         check_cancel()

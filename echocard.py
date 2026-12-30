@@ -224,8 +224,7 @@ class Window(Gtk.ApplicationWindow):
             self.cancel.connect("clicked", lambda _: self.cancel_download())
             actions.append(self.cancel)
             self.feeds = Gtk.ListBox(selection_mode=Gtk.SelectionMode.NONE)
-            box.append(Gtk.ScrolledWindow(child=self.feeds, propagate_natural_height=True,
-                                          max_content_height=200))
+            box.append(Gtk.ScrolledWindow(child=self.feeds, vexpand=True))
         else:
             tools.append(self.button(T("Aggiungi file…"), lambda: self.pick(key, folders=False)))
             if key in ("music", "books"):
@@ -507,6 +506,7 @@ class Window(Gtk.ApplicationWindow):
             with contextlib.suppress(GLib.Error):
                 self.card = Path(dialog.select_folder_finish(result).get_path())
                 self.refresh()
+                self.fix_names()
         Gtk.FileDialog(title=T("Scegli la scheda")).select_folder(self, None, chosen)
 
     def add_paths(self, key, paths):
@@ -568,6 +568,16 @@ class Window(Gtk.ApplicationWindow):
             self.match.set_text("")
             self.work(lambda: podecho.add(self.card, url, keep, match))
 
+    def fix_names(self):
+        """Completa i nomi dei podcast rimasti con l'indirizzo."""
+        try:
+            missing = self.card and any(map(podecho.unnamed, podecho.load(self.card)))
+        except (OSError, ValueError, KeyError):
+            return  # l'errore lo segnala già refresh()
+        if missing:
+            card = self.card
+            self.work(lambda: podecho.fix_titles(card))
+
     def edit_feed(self, feed):
         import feeds
         feeds.FeedWindow(self, feed).present()
@@ -609,6 +619,7 @@ class App(Gtk.Application):
     def do_activate(self):
         window = Window(self, self.card)
         window.present()
+        window.fix_names()
         window.check_at_startup()
 
 

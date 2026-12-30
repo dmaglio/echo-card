@@ -99,6 +99,8 @@ EN = {
     ", in pausa": ", paused", "Importati {count} podcast.": "Imported {count} podcasts.",
     "OPML non leggibile: {error}": "Cannot read OPML: {error}",
     "nessun feed in questo file OPML": "no feeds in this OPML file",
+    "Leggo i nomi di {count} podcast…": "Reading the names of {count} podcasts…",
+    "nome non disponibile per {url}: {error}": "no name available for {url}: {error}",
     # tag e copertine
     "Tag e copertine di questa cartella…": "Tags and covers of this folder…",
     "Tag e copertina di questo file…": "Tags and cover of this file…",
