@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Echo Card
+Comment=EchoPod card manager
+Comment[it]=Gestione della scheda EchoPod
+Exec=echocard
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Audio;

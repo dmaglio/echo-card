@@ -1,0 +1,1172 @@
+{
+ "colors": [
+  "background",
+  "text",
+  "text_secondary",
+  "text_tertiary",
+  "selection_background",
+  "selection_top",
+  "selection_shine",
+  "selection_text",
+  "header_background",
+  "header_top",
+  "header_text",
+  "divider",
+  "scrollbar_thumb",
+  "danger",
+  "success",
+  "chevron"
+ ],
+ "boxes": [
+  "selection",
+  "selection_flat",
+  "selection_outline",
+  "header",
+  "toast",
+  "section",
+  "scrollbar_thumb",
+  "progress_track",
+  "progress_fill",
+  "progress_active"
+ ],
+ "spacing": [
+  {
+   "name": "row_height",
+   "least": 18,
+   "most": 40
+  },
+  {
+   "name": "padding",
+   "least": 4,
+   "most": 20
+  },
+  {
+   "name": "scrollbar_width",
+   "least": 1,
+   "most": 8
+  },
+  {
+   "name": "scrollbar_inset",
+   "least": 0,
+   "most": 6
+  },
+  {
+   "name": "detail_gap",
+   "least": 2,
+   "most": 16
+  }
+ ],
+ "icons": [
+  {
+   "name": "status_play",
+   "width": 10,
+   "height": 10
+  },
+  {
+   "name": "status_pause",
+   "width": 10,
+   "height": 10
+  },
+  {
+   "name": "status_bluetooth",
+   "width": 7,
+   "height": 10
+  },
+  {
+   "name": "status_bolt",
+   "width": 6,
+   "height": 10
+  },
+  {
+   "name": "battery",
+   "width": 22,
+   "height": 10
+  },
+  {
+   "name": "battery_level",
+   "width": 22,
+   "height": 10
+  },
+  {
+   "name": "chevron",
+   "width": 12,
+   "height": 18
+  },
+  {
+   "name": "badge_play",
+   "width": 18,
+   "height": 18
+  },
+  {
+   "name": "badge_pause",
+   "width": 18,
+   "height": 18
+  },
+  {
+   "name": "badge_next",
+   "width": 18,
+   "height": 18
+  },
+  {
+   "name": "badge_previous",
+   "width": 18,
+   "height": 18
+  },
+  {
+   "name": "status_play_large",
+   "width": 14,
+   "height": 14
+  },
+  {
+   "name": "status_pause_large",
+   "width": 14,
+   "height": 14
+  },
+  {
+   "name": "status_bluetooth_large",
+   "width": 9,
+   "height": 14
+  },
+  {
+   "name": "status_bolt_large",
+   "width": 8,
+   "height": 14
+  },
+  {
+   "name": "battery_large",
+   "width": 30,
+   "height": 14
+  },
+  {
+   "name": "battery_level_large",
+   "width": 30,
+   "height": 14
+  },
+  {
+   "name": "home_music",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "name": "home_audiobooks",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "name": "home_podcasts",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "name": "home_settings",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "name": "home_diagnostics",
+   "width": 24,
+   "height": 24
+  },
+  {
+   "name": "home_now_playing",
+   "width": 24,
+   "height": 24
+  }
+ ],
+ "icon_pairs": [
+  [
+   "battery",
+   "battery_level"
+  ],
+  [
+   "battery_large",
+   "battery_level_large"
+  ]
+ ],
+ "wallpapers": [
+  {
+   "name": "wallpaper",
+   "width": 320,
+   "height": 170
+  },
+  {
+   "name": "wallpaper_portrait",
+   "width": 170,
+   "height": 320
+  }
+ ],
+ "fonts": [
+  {
+   "name": "title",
+   "height": 20
+  },
+  {
+   "name": "body",
+   "height": 20
+  },
+  {
+   "name": "small",
+   "height": 15
+  }
+ ],
+ "layout": [
+  {
+   "name": "cover",
+   "height": 112
+  },
+  {
+   "name": "title",
+   "height": 22
+  },
+  {
+   "name": "artist",
+   "height": 22
+  },
+  {
+   "name": "album",
+   "height": 22
+  },
+  {
+   "name": "format",
+   "height": 16
+  },
+  {
+   "name": "detail",
+   "height": 16
+  },
+  {
+   "name": "modes",
+   "height": 16
+  },
+  {
+   "name": "progress",
+   "height": 3
+  },
+  {
+   "name": "times",
+   "height": 16
+  },
+  {
+   "name": "lyrics",
+   "height": 95
+  }
+ ],
+ "layouts": [
+  "now_playing",
+  "now_playing_portrait"
+ ],
+ "font_ranges": [
+  [
+   32,
+   126
+  ],
+  [
+   8211,
+   8212
+  ],
+  [
+   8216,
+   8217
+  ],
+  [
+   8220,
+   8221
+  ],
+  [
+   8226,
+   8226
+  ],
+  [
+   8230,
+   8230
+  ],
+  [
+   8364,
+   8364
+  ],
+  [
+   8482,
+   8482
+  ],
+  [
+   8250,
+   8250
+  ],
+  [
+   9733,
+   9733
+  ],
+  [
+   10003,
+   10003
+  ]
+ ],
+ "asset_memory": 28224,
+ "dark": {
+  "selection": "selection",
+  "colors": {
+   "background": "#101114",
+   "text": "#f2f2f5",
+   "text_secondary": "#8e8e96",
+   "text_tertiary": "#62626a",
+   "selection_background": "#2260d0",
+   "selection_top": "#5291f0",
+   "selection_shine": "#78aaf8",
+   "selection_text": "#ffffff",
+   "header_background": "#16171b",
+   "header_top": "#2e2f36",
+   "header_text": "#f2f2f5",
+   "divider": "#303138",
+   "scrollbar_thumb": "#60616a",
+   "danger": "#eb4d3d",
+   "success": "#34c759",
+   "chevron": "#6e6e76"
+  },
+  "boxes": {
+   "selection": {
+    "fill_top": "selection_top",
+    "fill_bottom": "selection_background",
+    "border": "background",
+    "shine": "selection_shine",
+    "ink": "selection_text",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 1,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "selection_flat": {
+    "fill_top": "selection_background",
+    "fill_bottom": "selection_background",
+    "border": "background",
+    "shine": "background",
+    "ink": "selection_text",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "selection_outline": {
+    "fill_top": "background",
+    "fill_bottom": "background",
+    "border": "selection_top",
+    "shine": "background",
+    "ink": "selection_top",
+    "border_width": 1,
+    "border_edges": 15,
+    "shine_height": 0,
+    "inset_across": 6,
+    "inset_down": 1,
+    "radius": 0,
+    "see_through": 0
+   },
+   "header": {
+    "fill_top": "header_top",
+    "fill_bottom": "header_background",
+    "border": "divider",
+    "shine": "background",
+    "ink": "header_text",
+    "border_width": 1,
+    "border_edges": 2,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "toast": {
+    "fill_top": "header_background",
+    "fill_bottom": "header_background",
+    "border": "divider",
+    "shine": "background",
+    "ink": "header_text",
+    "border_width": 1,
+    "border_edges": 15,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "section": {
+    "fill_top": "header_background",
+    "fill_bottom": "header_background",
+    "border": "divider",
+    "shine": "background",
+    "ink": "header_text",
+    "border_width": 1,
+    "border_edges": 15,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "scrollbar_thumb": {
+    "fill_top": "scrollbar_thumb",
+    "fill_bottom": "scrollbar_thumb",
+    "border": "background",
+    "shine": "background",
+    "ink": "background",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "progress_track": {
+    "fill_top": "divider",
+    "fill_bottom": "divider",
+    "border": "background",
+    "shine": "background",
+    "ink": "background",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "progress_fill": {
+    "fill_top": "text",
+    "fill_bottom": "text",
+    "border": "background",
+    "shine": "background",
+    "ink": "background",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   },
+   "progress_active": {
+    "fill_top": "selection_background",
+    "fill_bottom": "selection_background",
+    "border": "background",
+    "shine": "background",
+    "ink": "background",
+    "border_width": 0,
+    "border_edges": 0,
+    "shine_height": 0,
+    "inset_across": 0,
+    "inset_down": 0,
+    "radius": 0,
+    "see_through": 0
+   }
+  },
+  "accents": [
+   {
+    "name": "Blue",
+    "selection_background": "#2260d0",
+    "selection_top": "#5291f0",
+    "selection_shine": "#78aaf8"
+   },
+   {
+    "name": "Red",
+    "selection_background": "#c0262e",
+    "selection_top": "#e65458",
+    "selection_shine": "#f48080"
+   },
+   {
+    "name": "Orange",
+    "selection_background": "#ce6412",
+    "selection_top": "#f0943a",
+    "selection_shine": "#faba6e"
+   },
+   {
+    "name": "Green",
+    "selection_background": "#1c8844",
+    "selection_top": "#44ba6c",
+    "selection_shine": "#78d696"
+   },
+   {
+    "name": "Teal",
+    "selection_background": "#0e7c88",
+    "selection_top": "#32aeb8",
+    "selection_shine": "#6eced4"
+   },
+   {
+    "name": "Purple",
+    "selection_background": "#6c38c2",
+    "selection_top": "#9666e8",
+    "selection_shine": "#ba96f4"
+   },
+   {
+    "name": "Pink",
+    "selection_background": "#c43076",
+    "selection_top": "#ea609e",
+    "selection_shine": "#f692be"
+   },
+   {
+    "name": "Graphite",
+    "selection_background": "#4c4e5a",
+    "selection_top": "#747684",
+    "selection_shine": "#9c9eaa"
+   }
+  ]
+ },
+ "samples": [
+  "cassette",
+  "dark",
+  "dusk",
+  "ember",
+  "fjord",
+  "high_contrast",
+  "lcd",
+  "light",
+  "neon",
+  "olive",
+  "paper",
+  "phosphor",
+  "turntable",
+  "vu",
+  "advancedtheme-scenic",
+  "advancedtheme-squirrel",
+  "advancedtheme-v2",
+  "advancedtheme",
+  "advancedtheme4-scenic",
+  "advancedtheme4-squirrel",
+  "amoled",
+  "arondismont-v0",
+  "auridian",
+  "aurora",
+  "blueprint",
+  "brick",
+  "capsule-bo",
+  "capsule-cyan",
+  "capsule-dark",
+  "capsule",
+  "cassette-album-vice",
+  "cassette-big-with-art",
+  "cassette-full",
+  "cassette-with-albumart",
+  "cinta-retro",
+  "cleani0s-dark",
+  "cleani0s",
+  "commodore-orange",
+  "danganronpa-theme",
+  "dark-ocean",
+  "deathconciousness",
+  "deck-blue-and-cover",
+  "deck-wb",
+  "deck",
+  "deus",
+  "easyvibes",
+  "fiio-cassete",
+  "fjord-tweak",
+  "frutiger-aero",
+  "futura-v2",
+  "futura",
+  "gift-v2",
+  "glacier",
+  "glass",
+  "green-theme",
+  "gru-nes-gift",
+  "honey",
+  "ideal",
+  "ios-ahh",
+  "jvnedarker-sewerslvt",
+  "kirby-x-cassette",
+  "kirby",
+  "kuromi",
+  "lcd-deck-cyan",
+  "manzana-player",
+  "manzana",
+  "matcha",
+  "matchbox-revamped",
+  "matchbox",
+  "matrix-vfd-ahh",
+  "mcr",
+  "media-player",
+  "megumin",
+  "miku-yeyyyyyyy",
+  "miku",
+  "militarypod",
+  "mille-fullscreen",
+  "millennium",
+  "minamalist",
+  "modified-deck-theme",
+  "mosaic",
+  "moth-tart-echo-mini",
+  "neo-brutalist",
+  "never-give-up",
+  "oblique",
+  "obsidian-v2",
+  "obsidian",
+  "or",
+  "orbit",
+  "outer-wilds",
+  "p3-amber-phosphor",
+  "p3-cyan-phosphor",
+  "pct-ambar-v2",
+  "poster",
+  "proyect-ambar",
+  "ramsian",
+  "receipt-dr-g",
+  "receipt",
+  "red-v2",
+  "ribbon",
+  "rosewood",
+  "sagiri",
+  "silverindex",
+  "silverindexdark",
+  "snowfox",
+  "sonic-customized-by-me",
+  "sonic",
+  "spotify",
+  "star-wars-theme",
+  "th1",
+  "titan-psytrance",
+  "typey-writey-dark",
+  "vfd-classic-2-1",
+  "vfd-classic",
+  "vfd-with-cover-lcd-font",
+  "vfd-with-cover",
+  "vice-nights-square",
+  "vice-nights",
+  "viynal-red",
+  "wb",
+  "winamp-clasico",
+  "windows-11-dark",
+  "windows-11",
+  "windwos-11",
+  "zero"
+ ],
+ "checks": [
+  {
+   "kind": "pair",
+   "color": "text",
+   "on": "background",
+   "floor": 4.5,
+   "what": "List text"
+  },
+  {
+   "kind": "pair",
+   "color": "text_secondary",
+   "on": "background",
+   "floor": 3.0,
+   "what": "Secondary text"
+  },
+  {
+   "kind": "pair",
+   "color": "text_tertiary",
+   "on": "background",
+   "floor": 2.5,
+   "what": "Faint text"
+  },
+  {
+   "kind": "pair",
+   "color": "chevron",
+   "on": "background",
+   "floor": 2.0,
+   "what": "Row arrows"
+  },
+  {
+   "kind": "pair",
+   "color": "danger",
+   "on": "background",
+   "floor": 3.0,
+   "what": "The low battery colour"
+  },
+  {
+   "kind": "pair",
+   "color": "success",
+   "on": "background",
+   "floor": 3.0,
+   "what": "The charging colour"
+  },
+  {
+   "kind": "ink",
+   "box": "",
+   "floor": 3.0,
+   "what": "Text on the selected row"
+  },
+  {
+   "kind": "ink",
+   "box": "header",
+   "floor": 4.5,
+   "what": "The title on the header"
+  },
+  {
+   "kind": "ink",
+   "box": "toast",
+   "floor": 4.5,
+   "what": "Text on a toast"
+  },
+  {
+   "kind": "ink",
+   "box": "section",
+   "floor": 4.5,
+   "what": "The fast-scroll letter"
+  },
+  {
+   "kind": "fills",
+   "box": "progress_fill",
+   "on": "progress_track",
+   "floor": 2.0,
+   "what": "The progress bar on its track"
+  },
+  {
+   "kind": "wallpaper",
+   "color": "text",
+   "share": 10,
+   "floor": 3.0,
+   "what": "List text over the wallpaper"
+  }
+ ],
+ "scene": {
+  "ops": {
+   "end": {
+    "code": 0,
+    "kind": "CONTROL",
+    "count": 0,
+    "raw": 0
+   },
+   "set": {
+    "code": 1,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "const": {
+    "code": 2,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 6
+   },
+   "add": {
+    "code": 3,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "sub": {
+    "code": 4,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "mul": {
+    "code": 5,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "div": {
+    "code": 6,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "mod": {
+    "code": 7,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "and": {
+    "code": 8,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "or": {
+    "code": 9,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "xor": {
+    "code": 10,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "shl": {
+    "code": 11,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "shr": {
+    "code": 12,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "ushr": {
+    "code": 13,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "lt": {
+    "code": 14,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "le": {
+    "code": 15,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "eq": {
+    "code": 16,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "ne": {
+    "code": 17,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "min": {
+    "code": 18,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "max": {
+    "code": 19,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "neg": {
+    "code": 20,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "not": {
+    "code": 21,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "abs": {
+    "code": 22,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "sin": {
+    "code": 23,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "cos": {
+    "code": 24,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "isqrt": {
+    "code": 25,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "segments": {
+    "code": 26,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "present": {
+    "code": 27,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "progress": {
+    "code": 28,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "volume_width": {
+    "code": 29,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "width": {
+    "code": 30,
+    "kind": "VALUE",
+    "count": 3,
+    "raw": 0
+   },
+   "select": {
+    "code": 31,
+    "kind": "VALUE",
+    "count": 4,
+    "raw": 0
+   },
+   "jump_zero": {
+    "code": 32,
+    "kind": "CONTROL",
+    "count": 2,
+    "raw": 2
+   },
+   "jump": {
+    "code": 33,
+    "kind": "CONTROL",
+    "count": 1,
+    "raw": 1
+   },
+   "rect": {
+    "code": 34,
+    "kind": "DRAW",
+    "count": 5,
+    "raw": 0
+   },
+   "rounded": {
+    "code": 35,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "ring": {
+    "code": 36,
+    "kind": "DRAW",
+    "count": 5,
+    "raw": 0
+   },
+   "spoke": {
+    "code": 37,
+    "kind": "DRAW",
+    "count": 7,
+    "raw": 0
+   },
+   "trapezoid": {
+    "code": 38,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "gradient": {
+    "code": 39,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "lattice": {
+    "code": 40,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "segment_style": {
+    "code": 41,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "digit": {
+    "code": 42,
+    "kind": "DRAW",
+    "count": 3,
+    "raw": 0
+   },
+   "colon": {
+    "code": 43,
+    "kind": "DRAW",
+    "count": 3,
+    "raw": 0
+   },
+   "clip": {
+    "code": 44,
+    "kind": "DRAW",
+    "count": 4,
+    "raw": 0
+   },
+   "unclip": {
+    "code": 45,
+    "kind": "DRAW",
+    "count": 0,
+    "raw": 0
+   },
+   "cover": {
+    "code": 46,
+    "kind": "DRAW",
+    "count": 3,
+    "raw": 0
+   },
+   "round_cover": {
+    "code": 47,
+    "kind": "DRAW",
+    "count": 3,
+    "raw": 0
+   },
+   "text": {
+    "code": 48,
+    "kind": "DRAW",
+    "count": 8,
+    "raw": 0
+   },
+   "line": {
+    "code": 49,
+    "kind": "DRAW",
+    "count": 8,
+    "raw": 0
+   },
+   "plain": {
+    "code": 50,
+    "kind": "DRAW",
+    "count": 7,
+    "raw": 0
+   },
+   "times": {
+    "code": 51,
+    "kind": "DRAW",
+    "count": 7,
+    "raw": 0
+   },
+   "format": {
+    "code": 52,
+    "kind": "DRAW",
+    "count": 7,
+    "raw": 0
+   },
+   "codec": {
+    "code": 53,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "bar": {
+    "code": 54,
+    "kind": "DRAW",
+    "count": 7,
+    "raw": 0
+   },
+   "icon": {
+    "code": 55,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "outline": {
+    "code": 56,
+    "kind": "DRAW",
+    "count": 5,
+    "raw": 0
+   },
+   "item": {
+    "code": 57,
+    "kind": "VALUE",
+    "count": 2,
+    "raw": 0
+   },
+   "items": {
+    "code": 58,
+    "kind": "VALUE",
+    "count": 1,
+    "raw": 0
+   },
+   "selected": {
+    "code": 59,
+    "kind": "VALUE",
+    "count": 1,
+    "raw": 0
+   },
+   "menu": {
+    "code": 60,
+    "kind": "DRAW",
+    "count": 4,
+    "raw": 0
+   },
+   "reflect": {
+    "code": 61,
+    "kind": "DRAW",
+    "count": 4,
+    "raw": 0
+   },
+   "backdrop": {
+    "code": 62,
+    "kind": "DRAW",
+    "count": 4,
+    "raw": 0
+   },
+   "item_icon": {
+    "code": 63,
+    "kind": "DRAW",
+    "count": 6,
+    "raw": 0
+   },
+   "lyrics": {
+    "code": 64,
+    "kind": "DRAW",
+    "count": 8,
+    "raw": 0
+   }
+  },
+  "inputs": [
+   "x",
+   "y",
+   "width",
+   "height",
+   "tick",
+   "now",
+   "shown",
+   "duration",
+   "volume",
+   "playing",
+   "paused",
+   "scrubbing",
+   "volume_shown",
+   "badge",
+   "shuffle_mode",
+   "repeat_mode",
+   "track",
+   "has_cover"
+  ],
+  "sources": [
+   "song",
+   "artist",
+   "album",
+   "lyric",
+   "codec",
+   "stream",
+   "detail",
+   "modes",
+   "feedback",
+   "elapsed",
+   "remaining",
+   "lyric_before",
+   "lyric_after",
+   "lyric_before2",
+   "lyric_after2"
+  ]
+ },
+ "faces": [
+  {
+   "index": 2,
+   "file": "inter_regular_12_latin1.bin"
+  },
+  {
+   "index": 3,
+   "file": "inter_regular_16_latin1.bin"
+  },
+  {
+   "index": 4,
+   "file": "inter_semibold_16_latin1.bin"
+  }
+ ]
+}

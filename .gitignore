@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+download/
+_to_delete/
+packaging/build/
+*.dmg
+*.flatpak
+*.IMG
+echo-sync-*
+publish.sh

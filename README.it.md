@@ -1,0 +1,36 @@
+# Echo Card
+
+Applicazione desktop (GTK 4) per gestire la scheda SD di uno Snowsky Echo Mini con il firmware
+[EchoPod](https://github.com/BasilSkyWalk/echopod). Linux e macOS, in italiano e inglese.
+
+*[Read in English](README.md)*
+
+Strumento non ufficiale, non affiliato a EchoPod né a FiiO.
+
+![Finestra principale](docs/screenshots/main.png)
+
+## Cosa fa
+
+- Musica, audiolibri, podcast, preset EQ e temi: aggiunta (anche trascinando), eliminazione, spazio libero, espulsione.
+- Sistema i capitoli degli m4b/m4a durante la copia, senza ricodifica.
+- Podcast da feed RSS: ultimi N episodi, filtro sul titolo, download annullabile.
+- Tag e copertine su più file insieme.
+- Editor grafico dell'equalizzatore.
+- Editor temi di EchoPod in locale.
+- Scarica echo-sync dalle release ufficiali (con verifica SHA-256) e controlla gli aggiornamenti.
+
+## Avvio dai sorgenti
+
+Vedi i comandi per Fedora e macOS nel [README inglese](README.md#run-from-source).
+
+## Compilare un file unico
+
+Gli script non sono ancora stati eseguiti per intero; segnala gli errori.
+
+- **Mac:** `bash packaging/build-mac.sh` crea `EchoCard.dmg` (app non firmata).
+- **Linux:** `bash packaging/build-flatpak.sh` crea `EchoCard.flatpak`, da installare con
+  `flatpak install --user EchoCard.flatpak`.
+
+## Licenza
+
+GPL-3.0. `web-editor/` è la build dell'editor temi di EchoPod (commit `9b5bbfa`).

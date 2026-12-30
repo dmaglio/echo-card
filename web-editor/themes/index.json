@@ -1,0 +1,877 @@
+[
+ {
+  "file": "cassette",
+  "name": "Cassette",
+  "author": "EchoPod",
+  "description": "A tape in its shell, the reels turning while a track plays",
+  "shared": false
+ },
+ {
+  "file": "dark",
+  "name": "Dark",
+  "author": "EchoPod",
+  "description": "The player's own dark look, where every theme starts",
+  "shared": false
+ },
+ {
+  "file": "dusk",
+  "name": "Dusk",
+  "author": "EchoPod",
+  "description": "Deep purple with a cyan selection",
+  "shared": false
+ },
+ {
+  "file": "ember",
+  "name": "Ember",
+  "author": "EchoPod",
+  "description": "Warm charcoal with an amber marker on the selected row",
+  "shared": false
+ },
+ {
+  "file": "fjord",
+  "name": "Fjord",
+  "author": "EchoPod",
+  "description": "Cool slate blue",
+  "shared": false
+ },
+ {
+  "file": "high_contrast",
+  "name": "High Contrast",
+  "author": "EchoPod",
+  "description": "Black and white with a bright yellow selection",
+  "shared": false
+ },
+ {
+  "file": "lcd",
+  "name": "LCD deck",
+  "author": "EchoPod",
+  "description": "A green segment display with a big clock, a spectrum and lit mode legends",
+  "shared": false
+ },
+ {
+  "file": "light",
+  "name": "Light",
+  "author": "EchoPod",
+  "description": "A bright theme for daylight",
+  "shared": false
+ },
+ {
+  "file": "neon",
+  "name": "Neon",
+  "author": "EchoPod",
+  "description": "Black with a glowing pink outline",
+  "shared": false
+ },
+ {
+  "file": "olive",
+  "name": "Olive",
+  "author": "EchoPod",
+  "description": "Olive green, like an old handheld screen",
+  "shared": false
+ },
+ {
+  "file": "paper",
+  "name": "Paper",
+  "author": "EchoPod",
+  "description": "Warm off-white with a brick-red selection",
+  "shared": false
+ },
+ {
+  "file": "phosphor",
+  "name": "Phosphor",
+  "author": "EchoPod",
+  "description": "Green on black, like an old terminal",
+  "shared": false
+ },
+ {
+  "file": "turntable",
+  "name": "Turntable",
+  "author": "EchoPod",
+  "description": "A record spinning on a walnut deck, the tonearm crossing it as the track plays",
+  "shared": false
+ },
+ {
+  "file": "vu",
+  "name": "VU meters",
+  "author": "EchoPod",
+  "description": "A pair of moving-coil meters, the needles swinging while a track plays",
+  "shared": false
+ },
+ {
+  "file": "advancedtheme-scenic",
+  "name": "advancedtheme-scenic",
+  "author": "hejichs",
+  "description": "the third reiteration of advancedtheme (advancedtheme-v3), again i made these for my own needs, i hope you like it.",
+  "shared": true
+ },
+ {
+  "file": "advancedtheme-squirrel",
+  "name": "advancedtheme-squirrel",
+  "author": "hejichs",
+  "description": "the third reiteration of advancedtheme (advancedtheme-v3), again i made these for my own needs, i hope you like it",
+  "shared": true
+ },
+ {
+  "file": "advancedtheme-v2",
+  "name": "advancedtheme v2",
+  "author": "hejichs",
+  "description": "theme made for my own needs, you can try it yourself",
+  "shared": true
+ },
+ {
+  "file": "advancedtheme",
+  "name": "advancedtheme",
+  "author": "hejichs",
+  "description": "theme made for my own needs, you can try it yourself",
+  "shared": true
+ },
+ {
+  "file": "advancedtheme4-scenic",
+  "name": "advancedtheme4-scenic",
+  "author": "hejichs",
+  "description": "the fourth reiteration of advancedtheme, adds lyrics page, again i made these for my own needs, i hope you like it.",
+  "shared": true
+ },
+ {
+  "file": "advancedtheme4-squirrel",
+  "name": "advancedtheme4-squirrel",
+  "author": "hejichs",
+  "description": "the fourth reiteration of advancedtheme, adds lyrics page, again i made these for my own needs, i hope you like it.",
+  "shared": true
+ },
+ {
+  "file": "amoled",
+  "name": "Amoled",
+  "author": "Junie",
+  "description": "Black Amoled",
+  "shared": true
+ },
+ {
+  "file": "arondismont-v0",
+  "name": "Arondismont v0",
+  "author": "hejichs",
+  "description": "A Theme designed around a sleek interface and lyrics adaptability",
+  "shared": true
+ },
+ {
+  "file": "auridian",
+  "name": "Auridian",
+  "author": "blandpancakes",
+  "description": "Derived from the Poster theme, with song info on the Home screen and more details on the Now Playing screen.",
+  "shared": true
+ },
+ {
+  "file": "aurora",
+  "name": "Aurora",
+  "author": "EchoPod",
+  "description": "Northern lights: a tiled Home with a now-playing card, and a ring of lights around the cover",
+  "shared": true
+ },
+ {
+  "file": "blueprint",
+  "name": "Blueprint",
+  "author": "EchoPod",
+  "description": "A technical drawing: a fine grid, the cover on a measured plate and the song's place read off a ruler",
+  "shared": true
+ },
+ {
+  "file": "brick",
+  "name": "Brick",
+  "author": "EchoPod",
+  "description": "A green backlit screen from the brick-phone days: chunky pixels, bars for the volume and a snake for the song.",
+  "shared": true
+ },
+ {
+  "file": "capsule-bo",
+  "name": "Capsule-BO",
+  "author": "salehin",
+  "description": "it's black and orange",
+  "shared": true
+ },
+ {
+  "file": "capsule-cyan",
+  "name": "Capsule-Cyan",
+  "author": "Neither-Classic2058",
+  "description": "Capsule for the cyan model",
+  "shared": true
+ },
+ {
+  "file": "capsule-dark",
+  "name": "Capsule Dark",
+  "author": "Rezwan",
+  "description": "Dark version of capsule",
+  "shared": true
+ },
+ {
+  "file": "capsule",
+  "name": "Capsule",
+  "author": "EchoPod",
+  "description": "Warm paper and one black pill: the song, a round cover and dancing bars all live inside it",
+  "shared": true
+ },
+ {
+  "file": "cassette-album-vice",
+  "name": "Cassette-album-vice",
+  "author": "Neithan",
+  "description": "Album in cassette, pink and blue menu",
+  "shared": true
+ },
+ {
+  "file": "cassette-big-with-art",
+  "name": "Cassette-big-with-art",
+  "author": "Neithan",
+  "description": "Album in cassette",
+  "shared": true
+ },
+ {
+  "file": "cassette-full",
+  "name": "Cassette-full",
+  "author": "Neithan",
+  "description": "attempt at fullscreen album cassette",
+  "shared": true
+ },
+ {
+  "file": "cassette-with-albumart",
+  "name": "Cassette-with-Albumart",
+  "author": "Neithan",
+  "description": "Album in cassette",
+  "shared": true
+ },
+ {
+  "file": "cinta-retro",
+  "name": "Cinta Retro",
+  "author": "David VP",
+  "description": "retro cassette",
+  "shared": true
+ },
+ {
+  "file": "cleani0s-dark",
+  "name": "Cleani0s Dark",
+  "author": "https://github.com/therosaer",
+  "description": "Two minimal, iOS-inspired themes",
+  "shared": true
+ },
+ {
+  "file": "cleani0s",
+  "name": "Cleani0s",
+  "author": "https://github.com/therosaer",
+  "description": "two minimal, iOS-inspired themes",
+  "shared": true
+ },
+ {
+  "file": "commodore-orange",
+  "name": "Commodore Orange",
+  "author": "jerivdm",
+  "description": "With the Commodore phone font, and orange accents",
+  "shared": true
+ },
+ {
+  "file": "danganronpa-theme",
+  "name": "Danganronpa Theme",
+  "author": "Dudufudu",
+  "description": "theme for snowsky echo mini (echopod firmware) with danganronpa characters",
+  "shared": true
+ },
+ {
+  "file": "dark-ocean",
+  "name": "Dark Ocean",
+  "author": "Prat",
+  "description": "Second version",
+  "shared": true
+ },
+ {
+  "file": "deathconciousness",
+  "name": "Deathconciousness",
+  "author": "Savagedisguilt / Death of a Marat",
+  "description": "A theme for the album \"Deathconciousness\" by Have a Nice Life / for the painting by Jacques-Louis David. No portrait.",
+  "shared": true
+ },
+ {
+  "file": "deck-blue-and-cover",
+  "name": "Deck (blue and cover)",
+  "author": "math1",
+  "description": "Classic Deck + Cover",
+  "shared": true
+ },
+ {
+  "file": "deck-wb",
+  "name": "Deck WB",
+  "author": "Salehin",
+  "description": "just black and white wit album art",
+  "shared": true
+ },
+ {
+  "file": "deck",
+  "name": "Deck",
+  "author": "EchoPod",
+  "description": "A hi-fi display: dot letters, a dancing spectrum and a bar for the volume",
+  "shared": true
+ },
+ {
+  "file": "deus",
+  "name": "Deus",
+  "author": "Pedro Ferreira",
+  "description": "Theme inspired on calm colors of natural beauty",
+  "shared": true
+ },
+ {
+  "file": "easyvibes",
+  "name": "EasyVibes",
+  "author": "EchoMash",
+  "description": "A mellow summery theme",
+  "shared": true
+ },
+ {
+  "file": "fiio-cassete",
+  "name": "Fiio Cassete",
+  "author": "Luciano Batista",
+  "description": "Inspired on Fiio Echo",
+  "shared": true
+ },
+ {
+  "file": "fjord-tweak",
+  "name": "Fjord tweak",
+  "author": "hejichs",
+  "description": "fjord adjusted",
+  "shared": true
+ },
+ {
+  "file": "frutiger-aero",
+  "name": "Frutiger Aero",
+  "author": "hoangtranduc",
+  "description": "first themes",
+  "shared": true
+ },
+ {
+  "file": "futura-v2",
+  "name": "Futura v2",
+  "author": "TheSUPERIORDaitakuHelios",
+  "description": "https://www.youtube.com/@TheSUPERIORDaitakuHelios",
+  "shared": true
+ },
+ {
+  "file": "futura",
+  "name": "Futura",
+  "author": "TheSUPERIORDaitakuHelios",
+  "description": "https://www.youtube.com/@TheSUPERIORDaitakuHelios",
+  "shared": true
+ },
+ {
+  "file": "gift-v2",
+  "name": "Gift v2",
+  "author": "Glucose93",
+  "description": "Schlangengr\u00fcn",
+  "shared": true
+ },
+ {
+  "file": "glacier",
+  "name": "Glacier",
+  "author": "EchoPod",
+  "description": "A light theme with an underlined selection and a centred Now Playing",
+  "shared": true
+ },
+ {
+  "file": "glass",
+  "name": "Glass",
+  "author": "EchoPod",
+  "description": "Deep blue glass: a soft cover, round buttons and a slider that follows the song",
+  "shared": true
+ },
+ {
+  "file": "green-theme",
+  "name": "Green Theme",
+  "author": "Andy",
+  "description": "Just some green",
+  "shared": true
+ },
+ {
+  "file": "gru-nes-gift",
+  "name": "Gr\u00fcnes Gift",
+  "author": "Glucose93",
+  "description": "Schlangengr\u00fcn",
+  "shared": true
+ },
+ {
+  "file": "honey",
+  "name": "Honey",
+  "author": "t3rr0rz0n3",
+  "description": "Clean and minimalist",
+  "shared": true
+ },
+ {
+  "file": "ideal",
+  "name": "IDEAL",
+  "author": "Ollie",
+  "description": "Yi Sang From limbus company",
+  "shared": true
+ },
+ {
+  "file": "ios-ahh",
+  "name": "ios ahh",
+  "author": "TigeXD",
+  "description": "Github username: Tigexd",
+  "shared": true
+ },
+ {
+  "file": "jvnedarker-sewerslvt",
+  "name": "JvneDarker - Sewerslvt",
+  "author": "yaaan",
+  "description": "Made from the base image",
+  "shared": true
+ },
+ {
+  "file": "kirby-x-cassette",
+  "name": "Kirby x cassette",
+  "author": "tubignacold",
+  "description": "ewan",
+  "shared": true
+ },
+ {
+  "file": "kirby",
+  "name": "Kirby",
+  "author": "El_Mago_CR",
+  "description": "Nah, solamente Probando c\u00f3mo funciona para hacer alguno a mi gusto!",
+  "shared": true
+ },
+ {
+  "file": "kuromi",
+  "name": "Kuromi",
+  "author": "Fujicakes",
+  "description": "Kawaii purple/pink Kuromi theme",
+  "shared": true
+ },
+ {
+  "file": "lcd-deck-cyan",
+  "name": "LCD deck - Cyan",
+  "author": "I7sReact",
+  "description": "Version of LCD Deck but matching Cyan Echo Mini",
+  "shared": true
+ },
+ {
+  "file": "manzana-player",
+  "name": "manzana player",
+  "author": "Anonymous",
+  "description": "Fan made apple music themes",
+  "shared": true
+ },
+ {
+  "file": "manzana",
+  "name": "manzana",
+  "author": "Anonymous",
+  "description": "Fan made apple music themes",
+  "shared": true
+ },
+ {
+  "file": "matcha",
+  "name": "Matcha",
+  "author": "Daeitton",
+  "description": "...",
+  "shared": true
+ },
+ {
+  "file": "matchbox-revamped",
+  "name": "Matchbox Revamped",
+  "author": "Unravel.1",
+  "description": "Bright matchbox color palette",
+  "shared": true
+ },
+ {
+  "file": "matchbox",
+  "name": "Matchbox",
+  "author": "Unravel.1",
+  "description": "Bright matchbox color palette",
+  "shared": true
+ },
+ {
+  "file": "matrix-vfd-ahh",
+  "name": "Matrix VFD ahh",
+  "author": "TigeXD",
+  "description": "Github username: Tigexd",
+  "shared": true
+ },
+ {
+  "file": "mcr",
+  "name": "MCR ",
+  "author": "alma",
+  "description": "something I made for mcr fans (myself",
+  "shared": true
+ },
+ {
+  "file": "media-player",
+  "name": "Media Player",
+  "author": "David VP",
+  "description": "old media player",
+  "shared": true
+ },
+ {
+  "file": "megumin",
+  "name": "Megumin",
+  "author": "Mieow",
+  "description": "Megumin",
+  "shared": true
+ },
+ {
+  "file": "miku-yeyyyyyyy",
+  "name": "Miku YEYYYYYYY!!!!!!!",
+  "author": "Oks23",
+  "description": "Just miku",
+  "shared": true
+ },
+ {
+  "file": "miku",
+  "name": "Miku",
+  "author": "Taka8",
+  "description": "Migu dayo",
+  "shared": true
+ },
+ {
+  "file": "militarypod",
+  "name": "MilitaryPod",
+  "author": "Lubius",
+  "description": "Green and Inter",
+  "shared": true
+ },
+ {
+  "file": "mille-fullscreen",
+  "name": "Mille fullscreen",
+  "author": "Hejichs",
+  "description": "Testing what im able to do with the new echopod editor",
+  "shared": true
+ },
+ {
+  "file": "millennium",
+  "name": "Millennium",
+  "author": "EchoPod",
+  "description": "An early-2000s desktop: rolling hills, blue title bars and a taskbar",
+  "shared": true
+ },
+ {
+  "file": "minamalist",
+  "name": "Minamalist",
+  "author": "Froggy",
+  "description": "Minimalist for simplicity and legibility that supports accent colors.",
+  "shared": true
+ },
+ {
+  "file": "modified-deck-theme",
+  "name": "Modified Deck theme",
+  "author": "Pxroku",
+  "description": "Modified Deck theme",
+  "shared": true
+ },
+ {
+  "file": "mosaic",
+  "name": "Mosaic",
+  "author": "EchoPod",
+  "description": "Flat tiles on black with one accent colour: clean and minimal",
+  "shared": true
+ },
+ {
+  "file": "moth-tart-echo-mini",
+  "name": "Moth Tart - echo mini",
+  "author": "Moth",
+  "description": "My own theme,based on my calibre's color scheme",
+  "shared": true
+ },
+ {
+  "file": "neo-brutalist",
+  "name": "Neo-Brutalist",
+  "author": "August Van Zorn",
+  "description": "Soon to be paleo-",
+  "shared": true
+ },
+ {
+  "file": "never-give-up",
+  "name": "never give up",
+  "author": "Do Bach",
+  "description": "everforest theme like",
+  "shared": true
+ },
+ {
+  "file": "oblique",
+  "name": "Oblique",
+  "author": "August Van Zorn",
+  "description": "A different slant",
+  "shared": true
+ },
+ {
+  "file": "obsidian-v2",
+  "name": "Obsidian V2",
+  "author": "Unravel.1",
+  "description": "Dark theme",
+  "shared": true
+ },
+ {
+  "file": "obsidian",
+  "name": "Obsidian",
+  "author": "Unravel.1",
+  "description": "Dark theme",
+  "shared": true
+ },
+ {
+  "file": "or",
+  "name": "Or",
+  "author": "t3rr0rz0n3",
+  "description": "Clean",
+  "shared": true
+ },
+ {
+  "file": "orbit",
+  "name": "Orbit",
+  "author": "EchoPod",
+  "description": "Deep navy with a Now Playing scene: the cover in a ring of lights that fill as the track plays",
+  "shared": true
+ },
+ {
+  "file": "outer-wilds",
+  "name": "Outer Wilds",
+  "author": "noisymarc",
+  "description": "Theme based around the game Outer Wilds",
+  "shared": true
+ },
+ {
+  "file": "p3-amber-phosphor",
+  "name": "P3 Amber Phosphor",
+  "author": "August Van Zorn",
+  "description": "An amber variation on Phosphor theme",
+  "shared": true
+ },
+ {
+  "file": "p3-cyan-phosphor",
+  "name": "P3 Cyan Phosphor",
+  "author": "August Van Zorn and Tiger Chan",
+  "description": "Derived from August Van Zorn's P3 Amber Phosphor",
+  "shared": true
+ },
+ {
+  "file": "pct-ambar-v2",
+  "name": "Pct_Ambar_V2",
+  "author": "Angel E.",
+  "description": "Much better than before. :)",
+  "shared": true
+ },
+ {
+  "file": "poster",
+  "name": "Poster",
+  "author": "EchoPod",
+  "description": "Quiet and dark, with the cover as big as the screen allows, fading into the page",
+  "shared": true
+ },
+ {
+  "file": "proyect-ambar",
+  "name": "Proyect_Ambar",
+  "author": "Angel E.",
+  "description": "Created on a holiday afternoon. Good evening. (first edit)",
+  "shared": true
+ },
+ {
+  "file": "ramsian",
+  "name": "Ramsian",
+  "author": "August Van Zorn",
+  "description": "Inspired by the audio gear design of Dieter Rams",
+  "shared": true
+ },
+ {
+  "file": "receipt-dr-g",
+  "name": "Receipt- Dr G",
+  "author": "Dr.G",
+  "description": "Ice Blue Receipt",
+  "shared": true
+ },
+ {
+  "file": "receipt",
+  "name": "Receipt",
+  "author": "EchoPod",
+  "description": "Every song printed on a till receipt, with a barcode that prints as it plays",
+  "shared": true
+ },
+ {
+  "file": "red-v2",
+  "name": "Red-v2",
+  "author": "Lukemen",
+  "description": "red",
+  "shared": true
+ },
+ {
+  "file": "ribbon",
+  "name": "Ribbon",
+  "author": "EchoPod",
+  "description": "A deep blue sky with a ribbon of light across it, glassy highlights and a sideways row of icons on Home.",
+  "shared": true
+ },
+ {
+  "file": "rosewood",
+  "name": "Rosewood",
+  "author": "EchoPod",
+  "description": "Deep burgundy with a rounded selection",
+  "shared": true
+ },
+ {
+  "file": "sagiri",
+  "name": "Sagiri",
+  "author": "gyonn",
+  "description": "Very simple Izumi Sagiri theme",
+  "shared": true
+ },
+ {
+  "file": "silverindex",
+  "name": "SilverIndex",
+  "author": "kc0ver",
+  "description": "Silver and blue LCD styling with compact menus, square album art, and a full-width playback ruler.",
+  "shared": true
+ },
+ {
+  "file": "silverindexdark",
+  "name": "SilverIndexDark",
+  "author": "kc0ver",
+  "description": "Gunmetal LCD styling with ice-blue highlights. The dark companion to SilverIndex.",
+  "shared": true
+ },
+ {
+  "file": "snowfox",
+  "name": "Snowfox",
+  "author": "MirachuArtz",
+  "description": "Just a new design of my echopod",
+  "shared": true
+ },
+ {
+  "file": "sonic-customized-by-me",
+  "name": "Sonic_customized_by_me",
+  "author": "mancoo manun",
+  "description": "themed with crimson red color pallete, and my name",
+  "shared": true
+ },
+ {
+  "file": "sonic",
+  "name": "Sonic",
+  "author": "Sam",
+  "description": "Near-black and periwinkle with a soft glow around the cover, Syne titles and mono small print",
+  "shared": true
+ },
+ {
+  "file": "spotify",
+  "name": "Spotify",
+  "author": "RetroBabe92",
+  "description": "One of my first attempts at a theme. Inspired by spotify",
+  "shared": true
+ },
+ {
+  "file": "star-wars-theme",
+  "name": "Star Wars Theme",
+  "author": "Henrrysic",
+  "description": "A little changes for star wars fans",
+  "shared": true
+ },
+ {
+  "file": "th1",
+  "name": "th1",
+  "author": "pjillips",
+  "description": "msic",
+  "shared": true
+ },
+ {
+  "file": "titan-psytrance",
+  "name": "Titan Psytrance",
+  "author": "Titan Psytrance",
+  "description": "Titan Psytrance",
+  "shared": true
+ },
+ {
+  "file": "typey-writey-dark",
+  "name": "Typey-Writey-Dark",
+  "author": "user1312",
+  "description": "yep",
+  "shared": true
+ },
+ {
+  "file": "vfd-classic-2-1",
+  "name": "VFD classic 2.1",
+  "author": "tjz",
+  "description": "More consistent overall to an car stereo.",
+  "shared": true
+ },
+ {
+  "file": "vfd-classic",
+  "name": "VFD classic",
+  "author": "tjz",
+  "description": "just did it for fun",
+  "shared": true
+ },
+ {
+  "file": "vfd-with-cover-lcd-font",
+  "name": "VFD with Cover LCD FONT",
+  "author": "Felipower",
+  "description": "A variation of VFD with cover with LCD Font and color red",
+  "shared": true
+ },
+ {
+  "file": "vfd-with-cover",
+  "name": "VFD with Cover",
+  "author": "Sebastian H\u00e4nichen",
+  "description": "inspired by VFD of old CD players",
+  "shared": true
+ },
+ {
+  "file": "vice-nights-square",
+  "name": "Vice Nights Square",
+  "author": "EchoPod",
+  "description": "Vice Nights with square album art: a fan tribute to GTA VI, with a radar-style frame and wanted stars.",
+  "shared": true
+ },
+ {
+  "file": "vice-nights",
+  "name": "Vice Nights",
+  "author": "EchoPod",
+  "description": "A fan tribute to GTA VI: a Vice City sunset behind the palms, a radar for the cover and wanted stars for the song.",
+  "shared": true
+ },
+ {
+  "file": "viynal-red",
+  "name": "Viynal Red",
+  "author": "L1H4",
+  "description": "Just a Small Try to Match My player and style",
+  "shared": true
+ },
+ {
+  "file": "wb",
+  "name": "wb",
+  "author": "bzix66",
+  "description": "white black theme",
+  "shared": true
+ },
+ {
+  "file": "winamp-clasico",
+  "name": "Winamp Clasico",
+  "author": "David VP",
+  "description": "old winamp stile",
+  "shared": true
+ },
+ {
+  "file": "windows-11-dark",
+  "name": "Windows 11 (dark)",
+  "author": "POVware - Br",
+  "description": "A vers\u00e3o em modo escuro do tema Windows 11: fundo azul profundo com roxo, janelas cinza-escuras, sele\u00e7\u00e3o azul e letra em",
+  "shared": true
+ },
+ {
+  "file": "windows-11",
+  "name": "Windows 11",
+  "author": "POVware - Br",
+  "description": "Tema claro inspirado no Windows 11, com papel de parede azul estilo Bloom, janelas arredondadas, barra de tarefas com \u00edc",
+  "shared": true
+ },
+ {
+  "file": "windwos-11",
+  "name": "Windwos 11",
+  "author": "Alef - Brazil",
+  "description": "Tema baseado no windwos 11 para quem ainda gosta de modernidade",
+  "shared": true
+ },
+ {
+  "file": "zero",
+  "name": "zero",
+  "author": "blonn",
+  "description": "VFD mono",
+  "shared": true
+ }
+]
