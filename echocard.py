@@ -160,6 +160,8 @@ class Window(Gtk.ApplicationWindow):
         options = Gtk.Button(label=T("Opzioni…"))
         options.connect("clicked", lambda _: self.open_options())
         header.pack_start(options)
+        header.pack_end(self.button(T("Espelli"), lambda: self.work(self.eject)))
+        header.pack_end(self.button("echo-sync", self.sync))
 
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6,
                        margin_top=8, margin_bottom=8, margin_start=8, margin_end=8)
